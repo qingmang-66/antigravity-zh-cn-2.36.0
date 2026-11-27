@@ -1,0 +1,52 @@
+{
+  "upstream": "https://github.com/qqxpee/antigravity2-cn",
+  "commit": "8ee9617838e7512acb915af06eb30fde5ee321a8",
+  "lineEndings": "CRLF",
+  "assets": [
+    {
+      "path": "src/preload_runtime.js",
+      "url": "https://raw.githubusercontent.com/qqxpee/antigravity2-cn/8ee9617838e7512acb915af06eb30fde5ee321a8/src/preload_runtime.js",
+      "sha256": "815e1ca740af1a178f5dc75cdec335ae9644e8ddcb3c7c64bcaa0cd2598b8678"
+    },
+    {
+      "path": "vendor/localization_engine.js",
+      "url": "https://raw.githubusercontent.com/qqxpee/antigravity2-cn/8ee9617838e7512acb915af06eb30fde5ee321a8/localization_engine.js",
+      "sha256": "810822b8690b0e45244a74401a6def8e26ed0fad8f29a67129a6489f5d9e5f42",
+      "replacements": [
+        ["require('./src/asar_patcher')", "require('../src/asar_patcher')"],
+        ["require('./src/main_patches')", "require('../src/main_patches')"],
+        ["path.join(__dirname, 'src', 'preload_runtime.js')", "path.join(__dirname, '..', 'src', 'preload_runtime.js')"]
+      ]
+    },
+    {
+      "path": "vendor/dicts/page_main.json",
+      "url": "https://raw.githubusercontent.com/qqxpee/antigravity2-cn/8ee9617838e7512acb915af06eb30fde5ee321a8/dicts/page_main.json",
+      "sha256": "0e29ee579fa17e77982639f921517c4c18b0314ab54a15f2236691c0024ff397"
+    },
+    {
+      "path": "vendor/dicts/page_mcp_knowledge.json",
+      "url": "https://raw.githubusercontent.com/qqxpee/antigravity2-cn/8ee9617838e7512acb915af06eb30fde5ee321a8/dicts/page_mcp_knowledge.json",
+      "sha256": "f29ce5bb7242c4cb1151666839ee70e5436253d7a42bb0da998bb65978642791"
+    },
+    {
+      "path": "vendor/dicts/page_settings.json",
+      "url": "https://raw.githubusercontent.com/qqxpee/antigravity2-cn/8ee9617838e7512acb915af06eb30fde5ee321a8/dicts/page_settings.json",
+      "sha256": "b51bb13cb6af47849028225040d9f20183275880d9da4ef56a0d11ed7cd3b0ab"
+    },
+    {
+      "path": "vendor/dicts_tw/page_main.json",
+      "url": "https://raw.githubusercontent.com/qqxpee/antigravity2-cn/8ee9617838e7512acb915af06eb30fde5ee321a8/dicts_tw/page_main.json",
+      "sha256": "743cedd123ce106185872e438610abf5e4cb1eedac9a889dbddcae267b5eedb2"
+    },
+    {
+      "path": "vendor/dicts_tw/page_mcp_knowledge.json",
+      "url": "https://raw.githubusercontent.com/qqxpee/antigravity2-cn/8ee9617838e7512acb915af06eb30fde5ee321a8/dicts_tw/page_mcp_knowledge.json",
+      "sha256": "674dd353a563dea3005d1f6ec38e97d74fa0427d000f7f4e2be4a7df32ae107d"
+    },
+    {
+      "path": "vendor/dicts_tw/page_settings.json",
+      "url": "https://raw.githubusercontent.com/qqxpee/antigravity2-cn/8ee9617838e7512acb915af06eb30fde5ee321a8/dicts_tw/page_settings.json",
+      "sha256": "b32de76f780f7220c3a5f7bb137820099f9ae627527ce61c36526c58dec031e8"
+    }
+  ]
+}

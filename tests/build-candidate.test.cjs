@@ -7,7 +7,7 @@ const { createAsarFixture } = require('./helpers/asar-fixture');
 const { buildCandidate } = require('../scripts/build-candidate');
 const { readAsarTextFile } = require('../src/asar-utils');
 
-test('builds a localized candidate without changing the source', () => {
+test('builds a localized candidate without changing the source', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-candidate-test-'));
   const source = path.join(dir, 'source.asar');
   const output = path.join(dir, 'candidate.asar');
@@ -16,7 +16,7 @@ test('builds a localized candidate without changing the source', () => {
     'dist/preload.js': '"use strict";\n'
   });
   const before = fs.readFileSync(source);
-  const result = buildCandidate({ sourcePath: source, outputPath: output, workDir: path.join(dir, 'work') });
+  const result = await buildCandidate({ sourcePath: source, outputPath: output, workDir: path.join(dir, 'work') });
   assert.ok(fs.existsSync(output));
   assert.ok(fs.readFileSync(source).equals(before));
   assert.equal(JSON.parse(readAsarTextFile(output, 'package.json')).version, '2.36.0');

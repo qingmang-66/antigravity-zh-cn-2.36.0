@@ -22,7 +22,7 @@
 - 固定提交：`8ee9617838e7512acb915af06eb30fde5ee321a8`
 - 许可：MIT
 
-上游版权与许可保留在 `LICENSE`，本地修改说明见 `NOTICE`。
+上游版权与许可保留在 `LICENSE`，本地修改说明见 `NOTICE`。体积较大的运行时与词典不直接入库，而是在首次测试或构建时由 `scripts/ensure-upstream.js` 从固定提交下载，并按 `upstream-assets.json` 中的 SHA-256 校验。
 
 ## 安全机制
 
@@ -40,6 +40,7 @@
 1. 保存 Antigravity 中所有未保存的工作。
 2. 安装 Node.js 22.22.2 或更高版本。
 3. 将本仓库下载或克隆到本地。
+4. 运行 `node scripts/ensure-upstream.js` 下载并校验固定上游资产；需要能够访问 `raw.githubusercontent.com`。
 
 ## 安装
 
@@ -109,9 +110,9 @@ node scripts/verify-baseline.js "%LOCALAPPDATA%/Programs/antigravity/resources/a
 
 仓库只包含：
 
-- 固定提交的上游核心源码与词典
+- 固定提交的上游资产清单、校验和与小体积核心源码
 - 本地安全封装、安装/还原/验证脚本
-- 单元测试与 GitHub Actions
+- 单元测试与 CI 配置样例 `ci/tests.yml`
 - 使用文档、设计文档和实施计划
 
 仓库不包含真实 `app.asar`、备份、缓存、用户配置、凭据或聊天内容。

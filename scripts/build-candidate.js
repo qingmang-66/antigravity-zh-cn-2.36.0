@@ -1,22 +1,24 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { generateJs } = require('../vendor/localization_engine');
 const { patchAsarArchive, validateAsarCandidate } = require('../src/asar_patcher');
-const {
-  patchPreloadJs,
-  patchUtilsJs,
-  patchMenuJs,
-  patchTrayJs,
-  patchLoadingOverlayJs,
-  patchUpdaterJs,
-  patchMainProcessModule,
-  MAIN_PROCESS_PATCH_TARGETS
-} = require('../src/main_patches');
+const { ensureUpstream } = require('./ensure-upstream');
 const { signatureStart, signatureEnd, version } = require('../src/config');
 const { readAsarTextFile } = require('../src/asar-utils');
 
-function buildCandidate({ sourcePath, outputPath, workDir }) {
+async function buildCandidate({ sourcePath, outputPath, workDir }) {
+  await ensureUpstream();
+  const { generateJs } = require('../vendor/localization_engine');
+  const {
+    patchPreloadJs,
+    patchUtilsJs,
+    patchMenuJs,
+    patchTrayJs,
+    patchLoadingOverlayJs,
+    patchUpdaterJs,
+    patchMainProcessModule,
+    MAIN_PROCESS_PATCH_TARGETS
+  } = require('../src/main_patches');
   fs.mkdirSync(workDir, { recursive: true });
   const sourceCopy = path.join(workDir, 'source.asar');
   fs.copyFileSync(sourcePath, sourceCopy);
@@ -56,12 +58,14 @@ if (require.main === module) {
   const sourcePath = process.argv[2];
   const outputPath = process.argv[3];
   if (!sourcePath || !outputPath) throw new Error('Usage: node scripts/build-candidate.js <source.asar> <candidate.asar>');
-  const result = buildCandidate({
+  buildCandidate({
     sourcePath,
     outputPath,
     workDir: path.join(path.dirname(outputPath), 'work')
+  }).then(result => console.log(JSON.stringify(result.manifest, null, 2))).catch(error => {
+    console.error(error);
+    process.exit(1);
   });
-  console.log(JSON.stringify(result.manifest, null, 2));
 }
 
 module.exports = { buildCandidate };

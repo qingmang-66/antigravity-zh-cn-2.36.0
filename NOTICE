@@ -1,8 +1,10 @@
-This project vendors code and dictionaries from:
+This project uses code and dictionaries from:
 https://github.com/qqxpee/antigravity2-cn
 Upstream commit: 8ee9617838e7512acb915af06eb30fde5ee321a8
 License: MIT
 
-Local modifications are limited to repository layout, safety wrappers,
+Large upstream assets are downloaded from the fixed commit and verified
+against SHA-256 hashes in upstream-assets.json. Local modifications are
+limited to repository layout, import-path adaptation, safety wrappers,
 baseline verification, installation/restore scripts, tests and documentation.
 The upstream copyright and license are preserved in LICENSE.

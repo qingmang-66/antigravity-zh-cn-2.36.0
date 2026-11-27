@@ -11,7 +11,7 @@
 - Antigravity 主界面、设置、菜单、托盘和常见原生弹窗显示中文。
 - 代码编辑器、终端输出、用户输入和对话正文不被误翻译。
 - 安装失败或验证不通过时能够恢复原始 `app.asar`。
-- 仓库不包含修改后的 `app.asar` 二进制，只包含源码、词典、脚本和文档。
+- 仓库不包含修改后的 `app.asar` 二进制，只包含本地源码、固定上游资产清单、获取与校验脚本、测试和文档。
 - 保留上游 MIT 许可与署名，发布前完成安全扫描。
 
 ## 2. 已确认基线
@@ -30,15 +30,15 @@
 
 ### 方案 A：等待社区正式版
 
-使用 `antigravity-cn-community/Antigravity-Chinese-Localization` 的未来 2.36.0 正式发布。优点是发布资产和校验和规范；缺点是无法立即完成汉化，且当前正式版只支持 2.35.2。
+等待 `antigravity-cn-community/Antigravity-Chinese-Localization` 的未来 2.36.0 正式发布。优点是发布资产、校验和规范；缺点是无法立即完成汉化，且当前正式版只支持 2.35.2。
 
 ### 方案 B：直接运行上游一键脚本
 
-直接执行 qqxpee 的一键安装脚本。优点是改动最少；缺点是缺少本地版本/哈希硬门槛，并且上游会直接删除 Electron 缓存，不符合本次“不直接删除文件”的安全约束。
+直接运行 qqxpee 的一键安装脚本。优点是改动最少；缺点是缺少本地版本/哈希硬门槛，并且上游会直接删除 Electron 缓存，不符合本次“不直接删除文件”的安全约束。
 
 ### 方案 C：固定上游源码的安全封装（采用）
 
-复制固定提交的上游核心源码与词典，新增严格校验、隔离构建、双备份、原子替换、回滚和验证脚本。安装过程不调用上游的缓存清理逻辑，也不直接删除文件。该方案兼顾当前兼容性、可复现性与开源价值。
+在本地准备固定上游提交的核心源码与词典，并由 `scripts/ensure-upstream.js` 从固定提交按 SHA-256 获取和校验大体积资产；新增严格校验、隔离构建、双备份、原子替换、回滚和验证脚本。安装过程不调用上游的缓存清理逻辑，也不直接删除文件。该方案兼顾当前兼容性、可复现性与开源价值。
 
 ## 4. 架构与仓库结构
 
@@ -46,33 +46,30 @@
 antigravity-zh-cn-2.36.0/
 ├── src/
 │   ├── asar_patcher.js          # 上游 ASAR 重打包与结构校验
-│   ├── main_patches.js          # 上游原生界面补丁
-│   └── preload_runtime.js       # 上游 DOM 动态汉化运行时
-├── vendor/
-│   ├── localization_engine.js   # 固定提交的上游调度/词典生成模块
-│   ├── dicts/                  # 上游简体词典
-│   └── dicts_tw/               # 上游繁体词典
+│   └── main_patches.js          # 上游原生界面补丁
+├── vendor/                      # 大体积上游资产在首次构建/测试时按清单获取
 ├── scripts/
+│   ├── ensure-upstream.js       # 固定提交下载、路径补丁与 SHA-256 校验
 │   ├── verify-baseline.js       # 校验版本、大小与 SHA-256
 │   ├── build-candidate.js       # 在副本上生成候选 ASAR
 │   ├── install.js               # 双备份、关闭进程、原子替换、回滚
 │   ├── restore.js               # 从备份恢复
 │   └── verify-install.js        # 校验安装标记与关键补丁
-├── tests/
-│   └── regressions.cjs          # 基线、候选包、修改白名单与还原测试
-├── .github/workflows/tests.yml  # Windows 回归测试
+├── tests/                       # 基线、候选包、修改白名单与还原测试
+├── ci/tests.yml                 # 可复用的 Windows 回归测试配置
+├── upstream-assets.json         # 固定提交、路径、补丁锚点与资产哈希
 ├── LICENSE                      # 上游 MIT 许可
 ├── NOTICE                       # 上游来源、提交与本地修改说明
 ├── README.md                    # 中文使用与开源说明
 └── docs/superpowers/specs/2026-11-28-antigravity-zh-cn-design.md
 ```
 
-`vendor/localization_engine.js` 仅通过其导出的 `generateJs` 生成翻译脚本，不执行上游 `main()` 安装流程。安装、备份、进程处理和还原由本地脚本控制。
+首次测试或构建时，`ensure-upstream.js` 从固定提交获取 `preload_runtime.js`、`localization_engine.js` 和词典，应用清单中的少量导入路径补丁，归一化为 CRLF 并校验 SHA-256。`vendor/localization_engine.js` 仅通过其导出的 `generateJs` 生成翻译脚本，不执行上游 `main()` 安装流程。安装、备份、进程处理和还原由本地脚本控制。
 
 ## 5. 安装数据流
 
 1. `verify-baseline.js` 读取原始 ASAR，核对版本 `2.36.0`、大小和 SHA-256；不一致时中止。
-2. `build-candidate.js` 将原始 ASAR 复制到隔离目录，调用上游补丁生成候选包。
+2. `build-candidate.js` 先调用 `ensure-upstream.js` 准备并校验固定上游资产，再将原始 ASAR 复制到隔离目录，调用上游补丁生成候选包。
 3. 校验候选包：
    - ASAR 文件数量与路径不变。
    - 只允许修改预设的 `dist` 文件。
@@ -113,7 +110,7 @@ antigravity-zh-cn-2.36.0/
 ## 9. 发布边界
 
 - GitHub 仓库设为公开。
-- 推送源码、词典、脚本、测试、文档、LICENSE 和 NOTICE。
+- 推送本地源码、固定上游资产清单、获取与校验脚本、测试、文档、LICENSE、NOTICE 和 CI 配置样例。
 - 不推送真实客户端路径、用户配置、凭据、聊天内容或修改后的 `app.asar`。
 - 发布说明明确标注：上游未正式声明支持 2.36.0，本项目为固定提交的兼容封装；官方更新可能覆盖汉化。
 
@@ -123,11 +120,11 @@ antigravity-zh-cn-2.36.0/
 - DOM 动态翻译可能与后续版本组件结构变化冲突。
 - 官方自动更新可能覆盖汉化。
 - 修改 `app.asar` 可能影响应用签名或完整性校验；Windows 当前安装未发现 ASAR 完整性硬门槛，但需以实机启动结果为准。
-- 第三方源码即使通过测试和扫描，也不能保证不存在未知缺陷。
+- 第三方源码即使通过测试与扫描，也不能保证不存在未知缺陷。
 
 ## 11. 非目标
 
 - 不修改 Antigravity 官方服务端或云端接口。
 - 不绕过登录、权限或付费限制。
 - 不发布预编译汉化二进制。
-- 不保证永久兼容未来所有 Antigravity 版本。
+- 不保证永久兼容未来所有版本。

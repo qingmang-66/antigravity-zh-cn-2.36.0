@@ -8,3 +8,12 @@ backups/
 *.failed-*
 *.restore-*
 *.stage-*
+src/preload_runtime.js
+vendor/localization_engine.js
+vendor/dicts/page_main.json
+vendor/dicts/page_mcp_knowledge.json
+vendor/dicts/page_settings.json
+vendor/dicts_tw/page_main.json
+vendor/dicts_tw/page_mcp_knowledge.json
+vendor/dicts_tw/page_settings.json
+.github/workflows/
