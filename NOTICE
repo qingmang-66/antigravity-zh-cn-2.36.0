@@ -1,0 +1,8 @@
+This project vendors code and dictionaries from:
+https://github.com/qqxpee/antigravity2-cn
+Upstream commit: 8ee9617838e7512acb915af06eb30fde5ee321a8
+License: MIT
+
+Local modifications are limited to repository layout, safety wrappers,
+baseline verification, installation/restore scripts, tests and documentation.
+The upstream copyright and license are preserved in LICENSE.
