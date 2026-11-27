@@ -760,7 +760,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
     ],
     'dist/remote/remoteManager.js': [
         ["title: 'Choose an SSH config file',", "title: '选择 SSH 配置文件',", "title: '選取 SSH 設定檔',"],
-        ["buttons: ['Stop Server', 'Cancel'],", "buttons: ['停止服务', '取消'],", "buttons: ['停止伺服器', '取消'],"],
+        ["buttons: ['Stop Server', 'Cancel'],", "buttons: ['停止服务', '取消'],", "buttons: '停止伺服器', '取消'],"],
         ["title: 'Stop SSH server',", "title: '停止 SSH 服务器',", "title: '停止 SSH 伺服器',"],
         ["message: `Stop the Antigravity server on ${entry.label}?`,", "message: `停止 ${entry.label} 上的 Antigravity 服务？`,", "message: `要停止 ${entry.label} 上的 Antigravity 伺服器嗎？`,"],
         ["'Agents running on this host will stop and its window will close. '", "'此主机上运行的智能体将停止，其窗口也将关闭。'", "'此主機上執行的代理將會停止，視窗也會關閉。'"],
@@ -909,7 +909,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["? `Its server on ${host} stopped, and its agents with it.`", "? `其在 ${host} 上的服务已停止，相关的智能体也已随之停止。`", "? `其在 ${host} 上的伺服器已停止，相關的代理也已隨之停止。`"],
         [": `Agents keep running on ${host}.`", ": `智能体仍在 ${host} 上继续运行。`", ": `代理仍在 ${host} 上繼續執行。`"],
         ["? `Its agents on ${host} stopped with it.`", "? `其在 ${host} 上的智能体已随之停止。`", "? `其在 ${host} 上的代理已隨之停止。`"],
-        [": `Agents keep running on ${host} unless its server stopped.`;", ": '除非其服务已停止，否则智能体仍在 ${host} 上继续运行。';", ": '除非其伺服器已停止，否則代理仍在 ${host} 上繼續執行。';"],
+        [": `Agents keep running on ${host} unless its server stopped.`;", ": `除非其服务已停止，否则智能体仍在 ${host} 上继续运行。`;", ": `除非其伺服器已停止，否則代理仍在 ${host} 上繼續執行。`;"]
     ],
     'dist/remote/signInCallback.js': [
         // 页面语系只在繁体模式改为 zh-TW；简体模式保持原样（由上游决定）
