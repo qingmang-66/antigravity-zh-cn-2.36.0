@@ -775,7 +775,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["`in this window. ${entry.label} will get access to your `", "`继续后，${entry.label} 将获得访问权限，可访问您的`", "`繼續後，${entry.label} 將取得權限，可存取您的`"],
         ['"organization\'s Google Cloud account.\\n"', '"所属组织的 Google Cloud 账户。\\n"', '"所屬組織的 Google Cloud 帳戶。\\n"'],
         ["`Workforce pool: ${names[1]}  Provider: ${names[2]}`", "`Workforce 池：${names[1]}  提供方：${names[2]}`", "`Workforce 集區：${names[1]}  提供者：${names[2]}`"],
-        ["`Identity provider: ${provider}`", "`身份提供方：${provider}`", "`身分提供點：${provider}`"],
+        ["`Identity provider: ${provider}`", "`身份提供方：${provider}`", "`身分提供者：${provider}`"],
         ["message: `${name} can't be the SSH config file`,", "message: `${name} 无法作为 SSH 配置文件`,", "message: `${name} 無法作為 SSH 設定檔`,"],
         ["title: 'Choose another SSH config file',", "title: '选择其他 SSH 配置文件',", "title: '選取其他 SSH 設定檔',"],
         ["buttons: ['Choose Another File…', 'Cancel'],", "buttons: ['选择其他文件…', '取消'],", "buttons: ['選取其他檔案…', '取消'],"],
@@ -846,7 +846,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["title: 'Connect a device',", "title: '连接设备',", "title: '連線裝置',"],
         ["message: `${origin} wants to connect to a ${KIND_NOUNS[kind]}`,", "message: `${origin} 请求连接到 ${KIND_NOUNS[kind]}`,", "message: `${origin} 想要連線至 ${KIND_NOUNS[kind]}`,"],
         ["? 'Select a device:'", "? '请选择设备：'", "? '請選取裝置：'"],
-        [": 'No compatible devices found.',", ": '未找到兼容设备。'", ": '找不到相容的裝置。'"],
+        [": 'No compatible devices found.',", ": '未找到兼容设备。',", ": '找不到相容的裝置。',"],
         ["buttons: [...snapshot.map(({ label }) => label), 'Cancel'],", "buttons: [...snapshot.map(({ label }) => label), '取消'],", "buttons: [...snapshot.map(({ label }) => label), '取消'],"]
     ],
     'dist/webauthn.js': [
@@ -909,7 +909,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["? `Its server on ${host} stopped, and its agents with it.`", "? `其在 ${host} 上的服务已停止，相关的智能体也已随之停止。`", "? `其在 ${host} 上的伺服器已停止，相關的代理也已隨之停止。`"],
         [": `Agents keep running on ${host}.`", ": `智能体仍在 ${host} 上继续运行。`", ": `代理仍在 ${host} 上繼續執行。`"],
         ["? `Its agents on ${host} stopped with it.`", "? `其在 ${host} 上的智能体已随之停止。`", "? `其在 ${host} 上的代理已隨之停止。`"],
-        [": `Agents keep running on ${host} unless its server stopped.`;", ": `除非其服务已停止，否则智能体仍在 ${host} 上继续运行。`;", ": `除非其伺服器已停止，否則代理仍在 ${host} 上繼續執行。`;"]
+        [": `Agents keep running on ${host} unless its server stopped.`;", ": '除非其服务已停止，否则智能体仍在 ${host} 上继续运行。';", ": '除非其伺服器已停止，否則代理仍在 ${host} 上繼續執行。';"],
     ],
     'dist/remote/signInCallback.js': [
         // 页面语系只在繁体模式改为 zh-TW；简体模式保持原样（由上游决定）
@@ -957,7 +957,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["'SSH authentication failed. Click Reconnect to sign in again.'", "'SSH 身份验证失败。请点击“重新连接”再次登录。'", "'SSH 驗證失敗。請按一下「重新連線」再次登入。'"],
         ["\"SSH authentication failed. Antigravity can't answer password or code prompts on Windows yet: set up key-based login with ssh-agent, then try again.\"", "'SSH 身份验证失败。Antigravity 目前在 Windows 上还无法应答密码或验证码提示：请用 ssh-agent 设置密钥登录，然后重试。'", "'SSH 驗證失敗。Antigravity 目前在 Windows 上還無法回應密碼或驗證碼提示：請用 ssh-agent 設定金鑰登入，然後再試一次。'"],
         ["\"That SSH host isn't valid. Enter an alias from your SSH config or a host like user@host or user@host:2222.\"", "'该 SSH 主机无效。请输入 SSH 配置中的别名，或 user@host、user@host:2222 这类主机。'", "'這個 SSH 主機無效。請輸入 SSH 設定中的別名，或 user@host、user@host:2222 這類主機。'"],
-        ["\"The host's SSH key is unknown or has changed. Save it with ssh in a terminal. If it changed, ask the host's owner first: the connection may be intercepted.\"", "'主机的 SSH 密钥未知或已更改。请在终端中用 ssh 保存该密钥。如果密钥已更改，请先询问主机所有者：连接可能已被拦截。'", "'主機的 SSH 金鑰不明或已變更。請在終端機中用 ssh 儲存該金鑰。如果金鑰已變更，請先詢問主機擁有者：連線可能遭到攔截。'"],
+        ["\"The host's SSH key is unknown or has changed. Save it with ssh in a terminal. If it changed, ask the host's owner first: the connection may be intercepted.\"", "'主机的 SSH 密钥未知或已更改。请在终端中用 ssh 保存该密钥。如果密钥已更改，请先询问主机所有者：连接可能已被拦截。'", "'主機的 SSH 金鑰不明或已變更。請在終端機中用 ssh 儲存此金鑰。如果金鑰已變更，請先詢問主機擁有者：連線可能遭到攔截。'"],
         ["\"The host's SSH key has changed or isn't trusted. If it changed, ask the host's owner first: the connection may be intercepted.\"", "'主机的 SSH 密钥已更改或不受信任。如果密钥已更改，请先询问主机所有者：连接可能已被拦截。'", "'主機的 SSH 金鑰已變更或未受信任。如果金鑰已變更，請先詢問主機擁有者：連線可能遭到攔截。'"],
         ["`Couldn't connect to the SSH host. Check its name, your network and ssh config (e.g. a ProxyCommand), and that ssh to it works in a terminal${prompts === 'no' ? ' without a prompt' : ''}.`", "`无法连接到 SSH 主机。请检查主机名、网络和 ssh 配置（例如 ProxyCommand），并确认在终端中${prompts === 'no' ? '无需任何提示即可' : '可以'}用 ssh 连接到该主机。`", "`無法連線至 SSH 主機。請檢查主機名稱、網路與 ssh 設定（例如 ProxyCommand），並確認在終端機中${prompts === 'no' ? '不需任何提示就能' : '可以'}用 ssh 連線至該主機。`"],
         ["\"SSH can't use your SSH config file. Fix the problem ssh reports, or choose another config file.\"", "'SSH 无法使用您的 SSH 配置文件。请修复 ssh 报告的问题，或选择其他配置文件。'", "'SSH 無法使用您的 SSH 設定檔。請修正 ssh 回報的問題，或選擇其他設定檔。'"],
@@ -1029,8 +1029,8 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["'The user name must not start with \"-\".'", "'用户名不能以“-”开头。'", "'使用者名稱不得以「-」開頭。'"],
         ["`\"${shown}\" isn't a valid user name.`", "`“${shown}”不是有效的用户名。`", "`「${shown}」不是有效的使用者名稱。`"],
         ["'The host name is missing.'", "'缺少主机名。'", "'缺少主機名稱。'"],
-        ["'The host name must not start with \"-\".'", "'主机名不能以“-”开头。'", "'主機名不得以「-」開頭。'"],
-        ["`\"${host}\" isn't a valid host name.`", "`“${host}”不是有效的主机名。`", "`「${host}」不是有效的主機名。`"],
+        ["'The host name must not start with \"-\".'", "'主机名不能以“-”开头。'", "'主機名稱不得以「-」開頭。'"],
+        ["`\"${host}\" isn't a valid host name.`", "`“${host}”不是有效的主机名。`", "`「${host}」不是有效的主機名稱。`"],
         ["`Invalid port \"${port}\": use a number from 1 to 65535.`", "`端口“${port}”无效：请使用 1 到 65535 之间的数字。`", "`連接埠「${port}」無效：請使用 1 到 65535 之間的數字。`"],
         ["`\"${addr}\" isn't a valid IPv6 address. Write an IPv6 address with a port in brackets, for example [::1]:2222.`", "`“${addr}”不是有效的 IPv6 地址。带端口的 IPv6 地址请用方括号括起，例如 [::1]:2222。`", "`「${addr}」不是有效的 IPv6 位址。帶連接埠的 IPv6 位址請用方括號括住，例如 [::1]:2222。`"],
         ["`Missing \"]\" after the IPv6 address in \"${hostPort}\".`", "`“${hostPort}”中的 IPv6 地址后缺少“]”。`", "`「${hostPort}」中的 IPv6 位址後缺少「]」。`"],
@@ -1055,7 +1055,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["notConfig(\"it's a binary file\")", "notConfig('这是二进制文件')", "notConfig('這是二進位檔案')"],
         ["notConfig('it holds a key or certificate')", "notConfig('其中包含密钥或证书')", "notConfig('其中包含金鑰或憑證')"],
         ["notConfig('it holds SSH public keys, like a .pub or authorized_keys file')", "notConfig('其中包含 SSH 公钥，例如 .pub 或 authorized_keys 文件')", "notConfig('其中包含 SSH 公開金鑰，例如 .pub 或 authorized_keys 檔案')"],
-        ["notConfig('it lists SSH host keys, like known_hosts')", "notConfig('其中列出 SSH 主机密钥，例如 known_hosts')", "notConfig('其中包含 SSH 主機金鑰，例如 known_hosts')"],
+        ["notConfig('it lists SSH host keys, like known_hosts')", "notConfig('其中列出 SSH 主机密钥，例如 known_hosts')", "notConfig('其中列出 SSH 主機金鑰，例如 known_hosts')"],
         ["why: 'it starts with a byte-order mark',", "why: '它以字节顺序标记（BOM）开头',", "why: '它以位元組順序標記（BOM）開頭',"],
         ["why: \"it's saved as UTF-16\",", "why: '它以 UTF-16 保存',", "why: '它以 UTF-16 儲存',"],
         ["return `${file} ${what}: ${why}. ${fix}`;", "return `${file} ${what}：${why}。${fix}`;", "return `${file} ${what}：${why}。${fix}`;"],
