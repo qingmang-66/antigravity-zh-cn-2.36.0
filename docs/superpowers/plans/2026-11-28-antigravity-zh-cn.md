@@ -359,13 +359,7 @@ test('builds a localized candidate without changing the source', () => {
 
 - [ ] **Step 2: 运行测试确认失败**
 
-Run:
-
-```bash
-cd antigravity-zh-cn-2.36.0
-npm test
-```
-
+Run: `npm test`
 Expected: FAIL，`build-candidate.js` 不存在。
 
 - [ ] **Step 3: 实现候选包构建器**
@@ -425,13 +419,7 @@ module.exports = { buildCandidate };
 
 - [ ] **Step 4: 运行测试确认通过**
 
-Run:
-
-```bash
-cd antigravity-zh-cn-2.36.0
-npm test
-```
-
+Run: `npm test`
 Expected: PASS。
 
 - [ ] **Step 5: 对真实 ASAR 的副本执行隔离构建**
@@ -493,14 +481,8 @@ test('replaces a file and restores it when commit fails', () => {
 
 - [ ] **Step 2: 运行测试确认失败**
 
-Run:
-
-```bash
-cd antigravity-zh-cn-2.36.0
-npm test
-```
-
-Expected: FAIL，`install.js` 不存在。
+Run: `npm test`
+Expected: FAIL，`replaceWithRollback` 不存在。
 
 - [ ] **Step 3: 实现进程工具**
 
@@ -624,7 +606,9 @@ function restoreLocalization({ installDir = defaultInstallDir, yes = false } = {
 }
 
 if (require.main === module) {
-  try { console.log(JSON.stringify(restoreLocalization({ yes: process.argv.includes('--yes') }), null, 2)); }
+  const yes = process.argv.includes('--yes');
+  const installDir = process.argv.find((v, i) => process.argv[i - 1] === '--install-dir') || defaultInstallDir;
+  try { console.log(JSON.stringify(restoreLocalization({ installDir, yes }), null, 2)); }
   catch (error) { console.error(error); process.exit(1); }
 }
 module.exports = { restoreLocalization };
@@ -632,13 +616,7 @@ module.exports = { restoreLocalization };
 
 - [ ] **Step 6: 运行测试确认通过**
 
-Run:
-
-```bash
-cd antigravity-zh-cn-2.36.0
-npm test
-```
-
+Run: `npm test`
 Expected: PASS，包括替换失败自动回滚测试。
 
 - [ ] **Step 7: 在临时目录模拟完整安装/还原**
@@ -693,13 +671,7 @@ test('accepts a candidate with the localization signature', () => {
 
 - [ ] **Step 2: 运行测试确认失败**
 
-Run:
-
-```bash
-cd antigravity-zh-cn-2.36.0
-npm test
-```
-
+Run: `npm test`
 Expected: FAIL。
 
 - [ ] **Step 3: 实现验证脚本**
@@ -748,7 +720,6 @@ console.log('Syntax checks passed');
 Run:
 
 ```bash
-cd antigravity-zh-cn-2.36.0
 npm test
 npm run check
 ```
@@ -865,8 +836,8 @@ git commit -m "docs: add reproducible usage and CI workflow"
 - Create: `backups/<时间戳>/app.asar` 与 `manifest.json`
 
 **Interfaces:**
-- Consumes: 原始 ASAR 与本机汉化结果。
-- Produces: 已汉化的客户端与可回滚备份。
+- Consumes: Task 2-5 的全部脚本与已通过的测试。
+- Produces: 汉化后的客户端、可回滚备份和实机验证结果。
 
 - [ ] **Step 1: 再次确认原始基线**
 
@@ -876,7 +847,7 @@ Run:
 node scripts/verify-baseline.js "$LOCALAPPDATA/Programs/antigravity/resources/app.asar"
 ```
 
-Expected: 原始 SHA-256 与安装前一致。
+Expected: 与固定基线完全一致。
 
 - [ ] **Step 2: 提醒用户保存工作**
 
@@ -890,14 +861,14 @@ Run:
 node scripts/install.js --yes --install-dir "$LOCALAPPDATA/Programs/antigravity"
 ```
 
-Expected: 候选包生成，版本保持 `2.36.0`，所有修改文件语法校验通过。真实 `app.asar` 不变。
+Expected: 创建 `app.asar.bak` 与外部备份，替换成功并重新启动客户端。
 
 - [ ] **Step 4: 验证安装结构**
 
 Run:
 
 ```bash
-node scripts/verify-install.js artifacts/candidate/app.asar
+node scripts/verify-install.js "$LOCALAPPDATA/Programs/antigravity/resources/app.asar"
 ```
 
 Expected: `localized: true`，版本 `2.36.0`。
@@ -906,7 +877,8 @@ Expected: `localized: true`，版本 `2.36.0`。
 
 使用 Computer Use 检查：
 
-- 顶部菜单、设置页、主界面按钮与侧边栏为中文。
+- 顶部菜单与设置页为中文。
+- 主界面按钮与侧边栏为中文。
 - 代码编辑器、终端和对话正文保持原内容。
 - 打开退出确认或更新提示等原生弹窗，确认中文且按钮可用。
 
@@ -921,7 +893,7 @@ node scripts/restore.js --yes --install-dir "$LOCALAPPDATA/Programs/antigravity"
 node scripts/verify-baseline.js "$LOCALAPPDATA/Programs/antigravity/resources/app.asar"
 ```
 
-Expected: 原始 SHA-256 恢复到安装前一致。
+Expected: 原始 SHA-256 恢复，客户端回到英文。
 
 - [ ] **Step 7: 记录结果**
 
