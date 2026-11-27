@@ -94,7 +94,7 @@ function patchUtilsJs(utilsContent, signatureStart, signatureEnd) {
             const mainFrame = hubContents.mainFrame;
             if (!mainFrame || frame === mainFrame || frame.parent !== mainFrame) return;
             const frameUrl = String(frame.url || '');
-            if (!/^(?:https?|plugin):\/\//i.test(frameUrl)) return;
+            if (!/^(?:https?|plugin):\\/\\//i.test(frameUrl)) return;
             const frameOrigin = String(frame.origin || '');
             if (!frameOrigin || frameOrigin === 'null') return;
             const script = getSidecarLocalizationScript();
@@ -547,8 +547,8 @@ function patchMenuJs(menuContent, useTw) {
             const hit = translations[cleanLabel] || translations[normLabel] || translations[label] || lowerTranslations[normLabel.toLowerCase()];
             if (hit) {
                 item.label = hit + mnemonic;
-            } else if (/^Version\s*([\d\.]*)$/i.test(cleanLabel)) {
-                item.label = cleanLabel.replace(/^Version\s*([\d\.]*)$/i, (match, v) => v ? "版本 " + v : "版本");
+            } else if (/^Version\\s*([\\d\\.]*)$/i.test(cleanLabel)) {
+                item.label = cleanLabel.replace(/^Version\\s*([\\d\\.]*)$/i, (match, v) => v ? "版本 " + v : "版本");
             }
             if (item.submenu && item.submenu.items) {
                 translateMenu(item.submenu.items);
@@ -749,7 +749,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["title: 'WSL distro not found',", "title: '未找到 WSL 发行版',", "title: '找不到 WSL 發行版',"],
         ['message: `The WSL distro "${WSL_DISTRO}" is no longer installed.`,', 'message: `WSL 发行版 "${WSL_DISTRO}" 已不再安装。`,', 'message: `WSL 發行版 "${WSL_DISTRO}" 已未安裝。`,'],
         ["detail: 'Antigravity opened on Windows instead.',", "detail: 'Antigravity 已改为在 Windows 上打开。',", "detail: 'Antigravity 已改為在 Windows 上開啟。',"],
-        ['`Failed to install the server into WSL distro "${WSL_DISTRO}":\n${err.message}`', '`无法将服务器安装到 WSL 发行版“${WSL_DISTRO}”：\n${err.message}`', '`無法將伺服器安裝到 WSL 發行版「${WSL_DISTRO}」：\n${err.message}`']
+        ['`Failed to install the server into WSL distro "${WSL_DISTRO}":\\n${err.message}`', '`无法将服务器安装到 WSL 发行版“${WSL_DISTRO}”：\\n${err.message}`', '`無法將伺服器安裝到 WSL 發行版「${WSL_DISTRO}」：\\n${err.message}`']
     ],
     'dist/ipcHandlers.js': [
         ["showErrorBox('Cannot open folder', t.error)", "showErrorBox('无法打开文件夹', t.error)", "showErrorBox('無法開啟資料夾', t.error)"],
@@ -773,9 +773,9 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["message: `Sign in to your organization for ${entry.label}?`,", "message: `是否登录 ${entry.label} 所在的组织？`,", "message: `是否登入 ${entry.label} 的組織？`,"],
         ["'Continue only if you just chose to sign in with your organization '", "'仅当您刚才主动选择通过组织登录时才继续。'", "'僅在您剛才選擇透過組織登入時才繼續。'"],
         ["`in this window. ${entry.label} will get access to your `", "`继续后，${entry.label} 将获得访问权限，可访问您的`", "`繼續後，${entry.label} 將取得權限，可存取您的`"],
-        ['"organization\'s Google Cloud account.\n"', '"所属组织的 Google Cloud 账户。\n"', '"所屬組織的 Google Cloud 帳戶。\n"'],
+        ['"organization\'s Google Cloud account.\\n"', '"所属组织的 Google Cloud 账户。\\n"', '"所屬組織的 Google Cloud 帳戶。\\n"'],
         ["`Workforce pool: ${names[1]}  Provider: ${names[2]}`", "`Workforce 池：${names[1]}  提供方：${names[2]}`", "`Workforce 集區：${names[1]}  提供者：${names[2]}`"],
-        ["`Identity provider: ${provider}`", "`身份提供方：${provider}`", "`身分提供者：${provider}`"],
+        ["`Identity provider: ${provider}`", "`身份提供方：${provider}`", "`身分提供點：${provider}`"],
         ["message: `${name} can't be the SSH config file`,", "message: `${name} 无法作为 SSH 配置文件`,", "message: `${name} 無法作為 SSH 設定檔`,"],
         ["title: 'Choose another SSH config file',", "title: '选择其他 SSH 配置文件',", "title: '選取其他 SSH 設定檔',"],
         ["buttons: ['Choose Another File…', 'Cancel'],", "buttons: ['选择其他文件…', '取消'],", "buttons: ['選取其他檔案…', '取消'],"],
@@ -791,7 +791,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["message: `Finish this sign-in on ${entry.label}?`,", "message: `要在 ${entry.label} 上完成此次登录吗？`,", "message: `要在 ${entry.label} 上完成此次登入嗎？`,"],
         ["detail: `Continue only if you just chose to sign in from the ${entry.label} ` +", "detail: `仅当您刚才主动选择从 ${entry.label} 窗口登录时才继续。` +", "detail: `僅在您剛才選擇從 ${entry.label} 視窗登入時才繼續。` +"],
         ["'window. Your browser opens the sign-in page; once you sign in, ' +", "'您的浏览器将打开登录页面；完成登录后，' +", "'您的瀏覽器將會開啟登入頁面；完成登入後，' +"],
-        ["`${entry.label} gets access to that account.\n` +", "`${entry.label} 将获得该账户的访问权限。\n` +", "`${entry.label} 將取得該帳戶的存取權限。\n` +"],
+        ["`${entry.label} gets access to that account.\\n` +", "`${entry.label} 将获得该账户的访问权限。\\n` +", "`${entry.label} 將取得該帳戶的存取權限。\\n` +"],
         ["`Sign-in page: ${(0, types_1.sanitizeRemoteText)(new URL(origin).host, 200)}`,", "`登录页面：${(0, types_1.sanitizeRemoteText)(new URL(origin).host, 200)}`,", "`登入頁面：${(0, types_1.sanitizeRemoteText)(new URL(origin).host, 200)}`,"],
         ["buttons: ['Take Over', 'Cancel'],", "buttons: ['接管', '取消'],", "buttons: ['接管', '取消'],"],
         ["title: 'Shared home directory',", "title: '共享主目录',", "title: '共用家目錄',"],
@@ -822,7 +822,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         [">Asked again: your last answer may not have worked.<", ">再次询问：您上次的回答可能未生效。<", ">再次詢問：您上次的回答可能無效。<"],
         [">That's too long.<", ">输入内容过长。<", ">輸入內容過長。<"],
         ['>Cancel</button>', '>取消</button>', '>取消</button>'],
-        ['>Continue</button>', '>继续</button>', '>继续</button>'],
+        ['>Continue</button>', '>继续</button>', '>繼續</button>'],
         ["(who) => (isAccount(who) ? ['Password', who] : undefined),", "(who) => (isAccount(who) ? ['密码', who] : undefined),", "(who) => (isAccount(who) ? ['密碼', who] : undefined),"],
         ["(who) => (isAccount(who) ? ['Current password', who] : undefined),", "(who) => (isAccount(who) ? ['当前密码', who] : undefined),", "(who) => (isAccount(who) ? ['目前密碼', who] : undefined),"],
         ["(who) => (isAccount(who) ? ['New password', who] : undefined),", "(who) => (isAccount(who) ? ['新密码', who] : undefined),", "(who) => (isAccount(who) ? ['新密碼', who] : undefined),"],
@@ -846,7 +846,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["title: 'Connect a device',", "title: '连接设备',", "title: '連線裝置',"],
         ["message: `${origin} wants to connect to a ${KIND_NOUNS[kind]}`,", "message: `${origin} 请求连接到 ${KIND_NOUNS[kind]}`,", "message: `${origin} 想要連線至 ${KIND_NOUNS[kind]}`,"],
         ["? 'Select a device:'", "? '请选择设备：'", "? '請選取裝置：'"],
-        [": 'No compatible devices found.',", ": '未找到兼容设备。',", ": '找不到相容的裝置。',"],
+        [": 'No compatible devices found.',", ": '未找到兼容设备。'", ": '找不到相容的裝置。'"],
         ["buttons: [...snapshot.map(({ label }) => label), 'Cancel'],", "buttons: [...snapshot.map(({ label }) => label), '取消'],", "buttons: [...snapshot.map(({ label }) => label), '取消'],"]
     ],
     'dist/webauthn.js': [
@@ -878,7 +878,7 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["(state.url || 'This page')", "(state.url || '当前页面')", "(state.url || '目前頁面')"],
         ["label: 'Connection info…',", "label: '连接信息…',", "label: '連線資訊…',"],
         ["title: 'Connection info',", "title: '连接信息',", "title: '連線資訊',"],
-        ["buttons: ['OK'],", "buttons: ['确定',]", "buttons: ['確定',]"]
+        ["buttons: ['OK'],", "buttons: ['确定'],", "buttons: ['確定'],"]
     ],
     'dist/provisionSplash.js': [
         ["<div>Setting up WSL: ${escapeHtml(distro)}</div>", "<div>正在初始化 WSL：${escapeHtml(distro)}</div>", "<div>正在設定 WSL：${escapeHtml(distro)}</div>"]
@@ -906,9 +906,9 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["? `Reconnecting to ${host}…`", "? `正在重新连接到 ${host}…`", "? `正在重新連線至 ${host}…`"],
         [": `Disconnected from ${host}`;", ": `已断开与 ${host} 的连接`;", ": `已中斷與 ${host} 的連線`;"],
         ["? 'This window opens it again once it has started.'", "? '服务启动完成后，此窗口将自动重新打开。'", "? '伺服器啟動完成後，此視窗將自動重新開啟。'"],
-        ["? `Its server on ${host} stopped, and its agents with it.`", "? `其在 ${host} 上的服务已停止，相关的智能体也已随之停止。'", "? `其在 ${host} 上的伺服器已停止，相關的代理也已隨之停止。'"],
+        ["? `Its server on ${host} stopped, and its agents with it.`", "? `其在 ${host} 上的服务已停止，相关的智能体也已随之停止。`", "? `其在 ${host} 上的伺服器已停止，相關的代理也已隨之停止。`"],
         [": `Agents keep running on ${host}.`", ": `智能体仍在 ${host} 上继续运行。`", ": `代理仍在 ${host} 上繼續執行。`"],
-        ["? `Its agents on ${host} stopped with it.`", "? `其在 ${host} 上的智能体已随之停止。'", "? `其在 ${host} 上的代理已隨之停止。'"],
+        ["? `Its agents on ${host} stopped with it.`", "? `其在 ${host} 上的智能体已随之停止。`", "? `其在 ${host} 上的代理已隨之停止。`"],
         [": `Agents keep running on ${host} unless its server stopped.`;", ": `除非其服务已停止，否则智能体仍在 ${host} 上继续运行。`;", ": `除非其伺服器已停止，否則代理仍在 ${host} 上繼續執行。`;"]
     ],
     'dist/remote/signInCallback.js': [
@@ -1029,8 +1029,8 @@ const MAIN_PROCESS_TEXT_TABLES = {
         ["'The user name must not start with \"-\".'", "'用户名不能以“-”开头。'", "'使用者名稱不得以「-」開頭。'"],
         ["`\"${shown}\" isn't a valid user name.`", "`“${shown}”不是有效的用户名。`", "`「${shown}」不是有效的使用者名稱。`"],
         ["'The host name is missing.'", "'缺少主机名。'", "'缺少主機名稱。'"],
-        ["'The host name must not start with \"-\".'", "'主机名不能以“-”开头。'", "'主機名稱不得以「-」開頭。'"],
-        ["`\"${host}\" isn't a valid host name.`", "`“${host}”不是有效的主机名。`", "`「${host}」不是有效的主機名稱。`"],
+        ["'The host name must not start with \"-\".'", "'主机名不能以“-”开头。'", "'主機名不得以「-」開頭。'"],
+        ["`\"${host}\" isn't a valid host name.`", "`“${host}”不是有效的主机名。`", "`「${host}」不是有效的主機名。`"],
         ["`Invalid port \"${port}\": use a number from 1 to 65535.`", "`端口“${port}”无效：请使用 1 到 65535 之间的数字。`", "`連接埠「${port}」無效：請使用 1 到 65535 之間的數字。`"],
         ["`\"${addr}\" isn't a valid IPv6 address. Write an IPv6 address with a port in brackets, for example [::1]:2222.`", "`“${addr}”不是有效的 IPv6 地址。带端口的 IPv6 地址请用方括号括起，例如 [::1]:2222。`", "`「${addr}」不是有效的 IPv6 位址。帶連接埠的 IPv6 位址請用方括號括住，例如 [::1]:2222。`"],
         ["`Missing \"]\" after the IPv6 address in \"${hostPort}\".`", "`“${hostPort}”中的 IPv6 地址后缺少“]”。`", "`「${hostPort}」中的 IPv6 位址後缺少「]」。`"],
